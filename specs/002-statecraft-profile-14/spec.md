@@ -156,3 +156,24 @@ this policy step lands first and alone, and the render follows.
   (Apache-2.0, MIT, Unicode-3.0). The lockfile passes it with no advisory,
   ban, license or source error. It joins the index's hashed inputs.
 - No managed file changes; the managed installer already reads the pin.
+
+## 9. Profile revision 49 (2026-12-25)
+
+This entry adopts `github-actions-rust` revision 49, from revision 21, rendered
+by the released statecraft-cli 0.3.0 with `env upgrade` and not by hand
+(renderer identity `041f78eff1cd5794d5bdc76c38729de217c49cee2599f75d19d9070392a6c7bb`,
+plan `setup-upgrade:9e7214c70bfbea328db6780374558c4ebb77e5ae6532de7198a51670a27b07a1`).
+Under it the judging jobs take their tools and the tools' configuration from
+the base commit or from a verified release, install the pinned spec-spine from
+its attested release without a cache, and give their verdicts before anything
+of the change runs. A waiver that covers more than dependency manifests and
+lock files asks for the owner. `governance.owner_signers` is recorded, which
+every revision since 37 requires: a reserved act is then the owner's signature
+over the pull request's head, beside the environment approval.
+`AGENTS.md` names the revision. The exact pin stays `=0.32.0`, and every other
+recorded parameter and required job is unchanged.
+
+The profile's `workflow-lint` job, new here, reads every workflow, so the ones
+this repository wrote (`release.yml`) change with it: each action is pinned to the
+commit its tag names today, the checkout leaves no credentials behind, and the
+token starts read-only. What a release publishes, and how, is unchanged.
