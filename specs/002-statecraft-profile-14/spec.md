@@ -199,3 +199,17 @@ One rule widens (spec-spine spec 214): a diff made only of version moves in
 as dependency-only where `auto_waive_dependency_only` is true, as it is here. On
 a copy of this change holding only the pin and the index, `couple` under 0.33.0
 exits 0 and reports the violation as auto-waived.
+
+## 11. Profile revision 51 (2026-12-26)
+
+This entry adopts `github-actions-rust` revision 51, from revision 49, rendered
+by the released statecraft-cli 0.4.0 with `env upgrade` and not by hand
+(renderer identity `832b33119b0193d584c5188042b8fa203e8303e9aee2353ce95b60fe66b5b723`,
+plan `setup-upgrade:ae394d2e29ec3b8c23cc7b9493e7ba331f08174841ad1571c9156d275f434afb`),
+over the 0.33.0 pin of section 10. Revision 50 also admits an owner's signature
+over the content of a change (statecraft-cli spec 169), so a rebase that keeps
+the change keeps the signature; a signature over one head stays valid.
+Revision 51 adds `review.bump_labels` (statecraft-cli spec 196), which this
+repository does not declare. No recorded parameter changes, every required job
+stays required, none is added, and no product behavior changes. `AGENTS.md`
+names the revision.
