@@ -183,3 +183,19 @@ The profile's `workflow-lint` job, new here, reads every workflow, so the ones
 this repository wrote (`release.yml`) change with it: each action is pinned to the
 commit its tag names today, the checkout leaves no credentials behind, and the
 token starts read-only. What a release publishes, and how, is unchanged.
+
+## 10. spec-spine 0.33.0 ahead of profile revision 51 (2026-12-26)
+
+The released statecraft-cli 0.4.0 registers `github-actions-rust` revision 51
+and links spec-spine-core 0.33.0. Its `env upgrade` withholds the whole profile
+while the exact pin differs from that, and the policy-isolation guard refuses
+`spec-spine.toml` beside other paths. So the pin moves to `=0.33.0` first and
+alone, with this entry and the regenerated records, and the profile upgrade
+follows. No managed file changes, and `check` and `lint` pass
+under 0.33.0 with no corpus edit.
+
+One rule widens (spec-spine spec 214): a diff made only of version moves in
+`rust-toolchain.toml`, `spec-spine.toml` or existing cargo-vet exemptions counts
+as dependency-only where `auto_waive_dependency_only` is true, as it is here. On
+a copy of this change holding only the pin and the index, `couple` under 0.33.0
+exits 0 and reports the violation as auto-waived.
